@@ -50,3 +50,7 @@ ctest --test-dir build
 
 On Windows, run these in the x64 Native Tools Command Prompt for VS 2022 and add `-DCMAKE_PREFIX_PATH=<your Qt folder>`
 to the first command.
+
+## License
+
+[MIT](LICENSE). Release packages also include Qt and other third-party components under their own licenses.

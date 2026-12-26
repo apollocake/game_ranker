@@ -1,4 +1,5 @@
-Game Ranker release packages include these third-party components:
+Game Ranker itself is under the MIT License (LICENSE.txt). Its release packages also include these
+third-party components:
 
 Qt 6 (https://www.qt.io), Copyright (C) The Qt Company Ltd. and other contributors.
   Used under the GNU Lesser General Public License, version 3. See LGPL-3.0-only.txt and
