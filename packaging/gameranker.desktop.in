@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Game Ranker
+GenericName=Game Library Ranker
+Comment=Rank your Steam and GOG games on a tier board
+Exec=@GAMERANKER_INSTALLED_EXE@
+Icon=gameranker
+Terminal=false
+Categories=Game;
+Keywords=steam;gog;games;tier;tierlist;ranking;backlog;
+StartupWMClass=gameranker

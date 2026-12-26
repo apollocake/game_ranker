@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Preview for ranking by reviews. Open with:  designer6 src/ui/RankDialog.ui  (the scale is src/ui/RankScale.h) -->
+<ui version="4.0">
+ <class>RankDialog</class>
+ <widget class="QDialog" name="RankDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>720</width><height>440</height></rect></property>
+  <property name="windowTitle"><string>Rank by reviews</string></property>
+  <layout class="QVBoxLayout" name="rankLayout" stretch="0,0,0,0,1,0,0">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>16</number></property>
+   <property name="topMargin"><number>14</number></property>
+   <property name="rightMargin"><number>16</number></property>
+   <property name="bottomMargin"><number>14</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="topLayout" stretch="1,0">
+     <item>
+      <widget class="QLabel" name="countLabel"><property name="text"><string>193 games with reviews</string></property></widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="steamLabelsCheck">
+       <property name="toolTip"><string>Start from the limits of Steam's review labels instead of comparing your games with each other</string></property>
+       <property name="text"><string>Use Steam's review labels</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="RankScale" name="scale">
+     <property name="toolTip"><string>Drag the anchors to move the borders between the tiers</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="borderLabel"><property name="text"><string>The border between S and A</string></property></widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="borderLayout" stretch="0,1,0,1">
+     <property name="spacing"><number>10</number></property>
+     <item><widget class="QLabel" name="lowerCover"/></item>
+     <item><widget class="QLabel" name="lowerLabel"><property name="text"><string>Best in A</string></property></widget></item>
+     <item><widget class="QLabel" name="upperCover"/></item>
+     <item><widget class="QLabel" name="upperLabel"><property name="text"><string>Last in S</string></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="rankSpacer">
+     <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QLabel" name="warningLabel">
+     <property name="text"><string>This replaces your ranking.</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonsLayout" stretch="0,1,0,0">
+     <item>
+      <widget class="QPushButton" name="startOverButton">
+       <property name="toolTip"><string>Put the anchors back at the suggested spots</string></property>
+       <property name="text"><string>Start over</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="buttonsSpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancelButton">
+       <property name="text"><string>Cancel</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="rankButton">
+       <property name="text"><string>Rank</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>RankScale</class>
+   <extends>QWidget</extends>
+   <header>ui/RankScale.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One tier up close. Open with:  designer6 src/ui/DetailView.ui  (rows: src/ui/DetailRow.cpp) -->
+<ui version="4.0">
+ <class>DetailView</class>
+ <widget class="QWidget" name="DetailView">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1084</width><height>720</height></rect></property>
+  <layout class="QVBoxLayout" name="detailLayout" stretch="0,1,1">
+   <property name="spacing"><number>4</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="detailHeaderLayout" stretch="0,0,1,0,0">
+     <property name="spacing"><number>10</number></property>
+     <item>
+      <widget class="QPushButton" name="backButton">
+       <property name="toolTip"><string>Back to the board (Esc)</string></property>
+       <property name="text"><string>← Back</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="tierLabel">
+       <property name="minimumSize"><size><width>56</width><height>38</height></size></property>
+       <property name="text"><string>S</string></property>
+       <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="countLabel"><property name="text"><string>48 games</string></property></widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="searchEdit">
+       <property name="minimumSize"><size><width>200</width><height>0</height></size></property>
+       <property name="toolTip"><string>Show only games whose title matches (Ctrl+F)</string></property>
+       <property name="placeholderText"><string>Search titles…</string></property>
+       <property name="clearButtonEnabled"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="unplayedCheck">
+       <property name="toolTip"><string>Show only games you haven't played</string></property>
+       <property name="text"><string>Unplayed only</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="listArea">
+     <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+     <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum></property>
+     <property name="widgetResizable"><bool>true</bool></property>
+     <widget class="DetailList" name="list"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="emptyLabel">
+     <property name="text"><string>Nothing is ranked in S yet.</string></property>
+     <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>DetailList</class>
+   <extends>QWidget</extends>
+   <header>ui/DetailList.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Main window layout. Open with:  designer6 src/ui/MainWindow.ui
+  Layout margins/spacing live here; tier colors, fonts and padding live in styles/app.qss.
+  Object names are used by the C++ code and the stylesheet, so keep them when editing.
+  The CoverFlow widgets are our own (src/ui/CoverFlow.h); Designer shows them as empty boxes.
+-->
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Game Ranker</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="leftMargin">
+     <number>8</number>
+    </property>
+    <property name="topMargin">
+     <number>8</number>
+    </property>
+    <property name="rightMargin">
+     <number>8</number>
+    </property>
+    <property name="bottomMargin">
+     <number>4</number>
+    </property>
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+      <widget class="QScrollArea" name="boardArea">
+       <property name="frameShape">
+        <enum>QFrame::Shape::NoFrame</enum>
+       </property>
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="board">
+        <layout class="QVBoxLayout" name="boardLayout" stretch="0,0,0,0,0,1">
+         <property name="spacing">
+          <number>3</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="CoverFlow" name="tierS">
+           <property name="tier" stdset="0">
+            <string>S</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="CoverFlow" name="tierA">
+           <property name="tier" stdset="0">
+            <string>A</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="CoverFlow" name="tierB">
+           <property name="tier" stdset="0">
+            <string>B</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="CoverFlow" name="tierC">
+           <property name="tier" stdset="0">
+            <string>C</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="CoverFlow" name="tierD">
+           <property name="tier" stdset="0">
+            <string>D</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="boardSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="trayPanel">
+       <layout class="QVBoxLayout" name="trayPanelLayout" stretch="0,1">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>4</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="trayHeaderLayout" stretch="1,0,0,0,0,0,0,0,0">
+          <item>
+           <widget class="QLabel" name="countLabel">
+            <property name="text">
+             <string>192 games to rank</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="searchEdit">
+            <property name="minimumSize">
+             <size>
+              <width>200</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="toolTip">
+             <string>Show only games whose title matches (Ctrl+F). Esc clears it.</string>
+            </property>
+            <property name="placeholderText">
+             <string>Search titles…</string>
+            </property>
+            <property name="clearButtonEnabled">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="unplayedCheck">
+            <property name="toolTip">
+             <string>Show only games you haven't played. Right-click a game to change whether it counts as played.</string>
+            </property>
+            <property name="text">
+             <string>Unplayed only</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="rankButton">
+            <property name="toolTip">
+             <string>Fill the tiers by player reviews on Steam and GOG. Shows a preview first.</string>
+            </property>
+            <property name="text">
+             <string>Rank by reviews</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="resetButton">
+            <property name="toolTip">
+             <string>Move every game back to the tray</string>
+            </property>
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="saveButton">
+            <property name="toolTip">
+             <string>Save the tiers, groups and tray to a file (Ctrl+S)</string>
+            </property>
+            <property name="text">
+             <string>Save…</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="loadButton">
+            <property name="toolTip">
+             <string>Load a saved board, replacing the current one (Ctrl+O)</string>
+            </property>
+            <property name="text">
+             <string>Load…</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="syncAllButton">
+            <property name="toolTip">
+             <string>Get your current games from all connected stores</string>
+            </property>
+            <property name="text">
+             <string>Sync</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="settingsButton">
+            <property name="toolTip">
+             <string>Connect or disconnect Steam and GOG</string>
+            </property>
+            <property name="text">
+             <string>Settings…</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="trayArea">
+          <property name="widgetResizable">
+           <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="trayContents">
+           <layout class="QVBoxLayout" name="trayLayout" stretch="0,1">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="CoverFlow" name="tray"/>
+            </item>
+            <item>
+             <spacer name="traySpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>0</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="DetailView" name="detail"/>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>DetailView</class>
+   <extends>QWidget</extends>
+   <header>ui/DetailView.h</header>
+  </customwidget>
+  <customwidget>
+   <class>CoverFlow</class>
+   <extends>QWidget</extends>
+   <header>ui/CoverFlow.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

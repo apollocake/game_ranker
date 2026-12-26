@@ -1,0 +1,87 @@
+/*
+ * Game Ranker stylesheet (Qt Style Sheets: CSS-like, see https://doc.qt.io/qt-6/stylesheet-reference.html).
+ *
+ * While the app runs from a dev build, saving this file re-applies it immediately.
+ *
+ * What goes where:
+ *   - Space BETWEEN widgets (layout margins and spacing): src/ui/MainWindow.ui, in Qt Designer
+ *     (designer6 src/ui/MainWindow.ui, or SettingsDialog.ui for the settings window). Select a layout and edit its margins/spacing.
+ *   - Space INSIDE widgets (padding), borders, fonts and colors: here.
+ *
+ * Select widgets by type (QPushButton), by object name (#steamBox; names are shown in Designer's
+ * Object Inspector), or both (QLabel#countLabel). Unknown properties are ignored; a syntax error
+ * makes Qt ignore the whole file (it prints "Could not parse application stylesheet").
+ *
+ * Note: styling a property of a widget type (e.g. QPushButton { padding: ... }) switches that widget
+ * type to Qt's own drawing, so it can look a little different from your desktop theme.
+ */
+
+/* ---- Tier labels ---- */
+
+QLabel#tierLabel {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #1d1d1f;
+    border-radius: 4px;
+}
+
+QLabel#tierLabel[tier="S"] { background-color: #ff7f7f; }
+QLabel#tierLabel[tier="A"] { background-color: #ffbf7f; }
+QLabel#tierLabel[tier="B"] { background-color: #ffdf80; }
+QLabel#tierLabel[tier="C"] { background-color: #ffff7f; }
+QLabel#tierLabel[tier="D"] { background-color: #bfff7f; }
+
+/* ---- Tier rows and tray ---- */
+
+CoverFlow, QWidget#trayContents {
+    background-color: palette(base);
+}
+
+CoverFlow {
+    border-radius: 4px;
+}
+
+QLabel#countLabel {
+    color: palette(placeholder-text);
+}
+
+/* ---- Detail view (one tier as a list) ---- */
+
+QLabel#rankLabel {
+    font-size: 20pt;
+    font-weight: 700;
+}
+
+QLabel#gameTitle {
+    font-size: 17pt;
+    font-weight: 600;
+}
+
+QLabel#factsLabel, QLabel#genresLabel, QLabel#reviewsLabel, QLabel#groupLabel {
+    font-size: 11pt;
+}
+
+QLabel#factsLabel, QLabel#genresLabel, QLabel#emptyLabel {
+    color: palette(placeholder-text);
+}
+
+QScrollArea#screenshotArea, QScrollArea#screenshotArea > QWidget > QWidget {
+    background-color: palette(base);
+}
+
+/* ---- Examples: uncomment and tweak ----
+
+QGroupBox#steamBox, QGroupBox#gogBox {
+    padding: 6px;
+    margin-top: 1.2em;
+}
+
+QPushButton {
+    padding: 4px 12px;
+}
+
+QStatusBar {
+    padding: 2px 8px;
+}
+
+*/
