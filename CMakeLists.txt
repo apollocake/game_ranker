@@ -57,6 +57,17 @@ qt_add_executable(gameranker
 )
 target_link_libraries(gameranker PRIVATE gameranker_core Qt6::Widgets Qt6::WebEngineWidgets)
 
+if(WIN32)
+    # No console window, and an icon for the .exe. The .ico is rendered from gameranker.svg.
+    set_target_properties(gameranker PROPERTIES WIN32_EXECUTABLE ON)
+    target_sources(gameranker PRIVATE packaging/gameranker.rc)
+    # Windows looks for DLLs next to the .exe, so put Qt's there to make the build runnable.
+    add_custom_command(TARGET gameranker POST_BUILD
+        COMMAND "$<TARGET_FILE:Qt6::windeployqt>" --verbose 0 --no-translations --no-compiler-runtime
+                --skip-plugin-types position "$<TARGET_FILE:gameranker>"
+        COMMENT "Copying the Qt libraries next to gameranker.exe" VERBATIM)
+endif()
+
 # The stylesheet is built into the app. Dev builds also watch the copy in the source tree and
 # re-apply it on every save, so the UI can be tuned while the app runs.
 qt_add_resources(gameranker "styles" PREFIX "/" FILES styles/app.qss)
@@ -67,16 +78,30 @@ if(GAMERANKER_LIVE_STYLESHEET)
         GAMERANKER_SOURCE_STYLESHEET="${CMAKE_CURRENT_SOURCE_DIR}/styles/app.qss")
 endif()
 
-# `cmake --install build --prefix ~/.local` puts Game Ranker in the desktop's app launcher.
 include(GNUInstallDirs)
 install(TARGETS gameranker RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-set(GAMERANKER_INSTALLED_EXE "${CMAKE_INSTALL_FULL_BINDIR}/gameranker")
-configure_file(packaging/gameranker.desktop.in gameranker.desktop @ONLY)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/gameranker.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES packaging/gameranker.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+if(WIN32)
+    # `cmake --install build --prefix <folder>` makes a self-contained copy, with Qt included.
+    qt_generate_deploy_app_script(TARGET gameranker OUTPUT_SCRIPT GAMERANKER_DEPLOY_SCRIPT NO_TRANSLATIONS
+        NO_COMPILER_RUNTIME DEPLOY_TOOL_OPTIONS --skip-plugin-types position)
+    install(SCRIPT ${GAMERANKER_DEPLOY_SCRIPT})
+    # The Visual C++ runtime as plain DLLs, so nobody has to install it.
+    set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION ${CMAKE_INSTALL_BINDIR})
+    include(InstallRequiredSystemLibraries)
+else()
+    # `cmake --install build --prefix ~/.local` puts Game Ranker in the desktop's app launcher.
+    set(GAMERANKER_INSTALLED_EXE "${CMAKE_INSTALL_FULL_BINDIR}/gameranker")
+    configure_file(packaging/gameranker.desktop.in gameranker.desktop @ONLY)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/gameranker.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES packaging/gameranker.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+endif()
 
 # ---- Tests ----
 enable_testing()
 qt_add_executable(tst_core tests/tst_core.cpp)
 target_link_libraries(tst_core PRIVATE gameranker_core Qt6::Test)
 add_test(NAME tst_core COMMAND tst_core)
+if(WIN32)
+    set_tests_properties(tst_core PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
+endif()

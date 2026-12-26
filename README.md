@@ -7,7 +7,11 @@ The board is stored as ordered lists in a small local database.
 
 ## Build and run
 
-You need Qt 6.10+ with WebEngine, CMake and a C++23 compiler. On Arch:
+You need Qt 6.10+ with WebEngine, CMake and a C++23 compiler.
+
+### Linux
+
+On Arch:
 
 ```sh
 sudo pacman -S --needed qt6-base qt6-webengine cmake
@@ -26,6 +30,35 @@ cmake --build build -j && cmake --install build
 ```
 
 Run the same two lines again after pulling changes to update the installed copy.
+
+### Windows
+
+You need:
+
+- Visual Studio 2022 or its Build Tools, with the **Desktop development with C++** workload (includes CMake and Ninja).
+  MinGW won't work, because Qt WebEngine only supports MSVC on Windows.
+- Qt 6.10+ for **MSVC 2022 64-bit**, with the Qt WebEngine, Qt WebChannel and Qt Positioning modules.
+
+In the **x64 Native Tools Command Prompt for VS 2022**, with the path of your Qt version:
+
+```bat
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:/Qt/6.10.3/msvc2022_64
+cmake --build build
+build\gameranker.exe
+```
+
+The build copies the Qt libraries next to `gameranker.exe`, so it also starts with a double-click. Close the app before
+rebuilding, since Windows locks the files of a running program.
+
+To make a self-contained folder with the app and Qt, configure with `-DGAMERANKER_LIVE_STYLESHEET=OFF` and run
+`cmake --install build --prefix <folder>`. The app is in its `bin` folder.
+
+## Releases
+
+`.github/workflows/release.yml` builds a Windows installer, a portable Windows zip and a Linux AppImage. Every push to a
+`release-*` branch builds them as downloads on the workflow run. To make a release, set the version in `CMakeLists.txt`,
+commit, and push a matching tag (`git tag v0.1.0 && git push origin v0.1.0`). That creates a draft release to check
+and publish on GitHub.
 
 ## Connecting stores
 
@@ -98,6 +131,8 @@ One page: the tiers **S, A, B, C, D** on top, and a tray with every game you hav
   into the app; configure with `-DGAMERANKER_LIVE_STYLESHEET=OFF` to build one that ignores the source tree.
 
 ## Data
+
+On Windows, the paths below start with `%APPDATA%\GameRanker` instead of `~/.local/share/GameRanker`.
 
 The database lives at `~/.local/share/GameRanker/tierboard.sqlite`. The board is a list of lists, all ordered:
 
