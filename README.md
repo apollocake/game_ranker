@@ -1,5 +1,9 @@
 # Game Ranker
 
+![The tier board, with unranked games in the tray at the bottom](docs/screenshots/board.png)
+
+![One tier as a list, with covers, store details and screenshots](docs/screenshots/detail-view.png)
+
 A desktop app for ranking the games in your Steam and GOG libraries on a tier board: drag covers into S, A, B, C and D.
 The board is stored as ordered lists in a small local database.
 
