@@ -68,6 +68,12 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Compress-Archive "stage\$name" "dist\$name-windows-x64-portable.zip"
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/*
+          if-no-files-found: error
+
       - name: Install, start and uninstall
         run: |
           $dir = "$env:RUNNER_TEMP\installed"
@@ -76,7 +82,16 @@ jobs:
           # Only what's in the package and Windows itself may be used.
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
           $app = Start-Process "$dir\bin\gameranker.exe" -PassThru
-          Start-Sleep 10
+          # The first start can be slow on a fresh machine.
+          $time = [Diagnostics.Stopwatch]::StartNew()
+          do { Start-Sleep 1; $app.Refresh() } until ($app.HasExited -or $app.MainWindowTitle -or $time.Elapsed.TotalSeconds -gt 90)
+          "Window '$($app.MainWindowTitle)' after $([int]$time.Elapsed.TotalSeconds) s"
+          Start-Sleep 3
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $screen = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $picture = [Drawing.Bitmap]::new($screen.Width, $screen.Height)
+          [Drawing.Graphics]::FromImage($picture).CopyFromScreen($screen.Location, [Drawing.Point]::Empty, $screen.Size)
+          $picture.Save("$env:RUNNER_TEMP\screen.png")
           $app.Refresh()
           if ($app.HasExited) { throw "The app stopped: $($app.ExitCode)" }
           if ($app.MainWindowTitle -ne 'Game Ranker') { throw "Unexpected window: '$($app.MainWindowTitle)'" }
@@ -87,10 +102,11 @@ jobs:
           if ($uninstall.ExitCode) { throw "The uninstaller failed: $($uninstall.ExitCode)" }
 
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          name: windows
-          path: dist/*
-          if-no-files-found: error
+          name: check-windows-screen
+          path: ${{ runner.temp }}/screen.png
+          if-no-files-found: ignore
 
   linux:
     runs-on: ubuntu-24.04
@@ -143,6 +159,8 @@ jobs:
           DESTDIR="$PWD/AppDir" cmake --install build
           # Only SQLite is used, and the other drivers need database clients that aren't there.
           find "$QT_DIR/plugins/sqldrivers" -name '*.so' ! -name libqsqlite.so -delete
+          # Optional GPS support, which needs Qt SerialPort.
+          rm "$QT_DIR/plugins/position/libqtposition_nmea.so"
           # An AppImage has no fixed path, so its launcher entry names just the program.
           sed -i 's|^Exec=.*|Exec=gameranker|' AppDir/usr/share/applications/gameranker.desktop
           mkdir -p AppDir/usr/share/doc/gameranker dist tools
@@ -157,6 +175,12 @@ jobs:
             --desktop-file AppDir/usr/share/applications/gameranker.desktop \
             --icon-file packaging/gameranker.svg --plugin qt --output appimage
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: dist/*
+          if-no-files-found: error
+
       - name: Start the AppImage
         env:
           APPIMAGE_EXTRACT_AND_RUN: 1
@@ -166,12 +190,6 @@ jobs:
           status=0
           timeout 20 xvfb-run -a "dist/GameRanker-$VERSION-x86_64.AppImage" || status=$?
           test "$status" -eq 124 || { echo "::error::The app stopped by itself with status $status"; exit 1; }
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: linux
-          path: dist/*
-          if-no-files-found: error
 
   draft-release:
     if: github.ref_type == 'tag'
@@ -183,6 +201,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: dist
+          pattern: '{windows,linux}'
           merge-multiple: true
       - name: Create the draft release
         env:
