@@ -55,7 +55,7 @@ jobs:
       - name: Package
         run: |
           $name = "GameRanker-$env:VERSION"
-          cmake --install build --config Release --prefix "stage\$name"
+          cmake --install build --config Release --prefix "$PWD\stage\$name"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item packaging\licenses "stage\$name\licenses" -Recurse
           New-Item -ItemType Directory dist | Out-Null
@@ -124,8 +124,6 @@ jobs:
         run: |
           pipx run --spec "aqtinstall==$AQT_VERSION" aqt install-qt linux desktop "$QT_VERSION" linux_gcc_64 -m $QT_MODULES --outputdir "$RUNNER_TEMP/Qt"
           qt="$RUNNER_TEMP/Qt/$QT_VERSION/gcc_64"
-          # Only SQLite is used, and the other drivers need database clients that aren't there.
-          find "$qt/plugins/sqldrivers" -name '*.so' ! -name libqsqlite.so -delete
           echo "QT_DIR=$qt" >> "$GITHUB_ENV"
 
       - name: Build
@@ -143,6 +141,8 @@ jobs:
           NO_STRIP: 1
         run: |
           DESTDIR="$PWD/AppDir" cmake --install build
+          # Only SQLite is used, and the other drivers need database clients that aren't there.
+          find "$QT_DIR/plugins/sqldrivers" -name '*.so' ! -name libqsqlite.so -delete
           # An AppImage has no fixed path, so its launcher entry names just the program.
           sed -i 's|^Exec=.*|Exec=gameranker|' AppDir/usr/share/applications/gameranker.desktop
           mkdir -p AppDir/usr/share/doc/gameranker dist tools

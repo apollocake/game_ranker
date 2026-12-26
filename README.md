@@ -51,7 +51,7 @@ The build copies the Qt libraries next to `gameranker.exe`, so it also starts wi
 rebuilding, since Windows locks the files of a running program.
 
 To make a self-contained folder with the app and Qt, configure with `-DGAMERANKER_LIVE_STYLESHEET=OFF` and run
-`cmake --install build --prefix <folder>`. The app is in its `bin` folder.
+`cmake --install build --prefix <folder>`, with the full path of the folder. The app is in its `bin` folder.
 
 ## Releases
 
