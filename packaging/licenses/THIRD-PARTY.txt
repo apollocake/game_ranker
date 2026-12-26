@@ -1,0 +1,15 @@
+Game Ranker release packages include these third-party components:
+
+Qt 6 (https://www.qt.io), Copyright (C) The Qt Company Ltd. and other contributors.
+  Used under the GNU Lesser General Public License, version 3. See LGPL-3.0-only.txt and
+  GPL-3.0-only.txt. The libraries are unmodified, linked dynamically and shipped as separate files,
+  so you can replace them with your own build.
+  Source code: https://download.qt.io/archive/qt/
+  Notices for the third-party code inside Qt: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+Qt WebEngine, which includes Chromium and its third-party components, under several open source
+  licenses: https://doc.qt.io/qt-6/qtwebengine-licensing.html
+
+The Windows packages also include the Microsoft Visual C++ runtime, redistributed under Microsoft's
+license terms. The Linux package also includes system libraries from Ubuntu, under their own licenses:
+https://packages.ubuntu.com
